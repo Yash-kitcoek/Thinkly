@@ -1,8 +1,8 @@
-# 🚀 Jenkins + Docker Deployment Guide for StudyBot
+﻿# 🚀 Jenkins + Docker Deployment Guide for Thinkly
 
 ## 📋 Overview
 
-This guide explains how to deploy StudyBot using:
+This guide explains how to deploy Thinkly using:
 - **Docker**: Containerization
 - **Jenkins**: CI/CD automation
 - **Cloud Platform**: AWS/GCP/Azure/DigitalOcean (NOT Netlify)
@@ -89,7 +89,7 @@ docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
 
 ### **3. Docker Hub Account**
 - Sign up: https://hub.docker.com
-- Create repository: `your-username/studybot`
+- Create repository: `your-username/thinkly`
 
 ---
 
@@ -101,7 +101,7 @@ docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
 cd d:\pranav__all_projects\rag_chatbot
 
 # Build image
-docker build -t studybot:latest .
+docker build -t thinkly:latest .
 
 # Check image
 docker images
@@ -112,15 +112,15 @@ docker images
 ```bash
 # Run with environment variables
 docker run -d \
-  --name studybot \
+  --name thinkly \
   -p 8501:8501 \
   -e GROQ_API_KEY="your_groq_api_key_here" \
   -e ADMIN_PASSWORD="admin123" \
   -v ${PWD}/data:/app/data \
-  studybot:latest
+  thinkly:latest
 
 # Check logs
-docker logs studybot
+docker logs thinkly
 
 # Check running containers
 docker ps
@@ -131,8 +131,8 @@ Open: http://localhost:8501
 
 ### **Stop Container**
 ```bash
-docker stop studybot
-docker rm studybot
+docker stop thinkly
+docker rm thinkly
 ```
 
 ### **Using Docker Compose (Alternative)**
@@ -191,7 +191,7 @@ Go to: **Manage Jenkins → Manage Credentials → Global → Add Credentials**
 
 **A. New Item**
 - Click "New Item"
-- Name: `StudyBot-Pipeline`
+- Name: `Thinkly-Pipeline`
 - Type: Pipeline
 - Click OK
 
@@ -199,7 +199,7 @@ Go to: **Manage Jenkins → Manage Credentials → Global → Add Credentials**
 
 **General:**
 - ✅ GitHub project
-- Project URL: `https://github.com/Pranavkapratwar10/studybot`
+- Project URL: `https://github.com/Pranavkapratwar10/thinkly`
 
 **Build Triggers:**
 - ✅ GitHub hook trigger for GITScm polling
@@ -207,7 +207,7 @@ Go to: **Manage Jenkins → Manage Credentials → Global → Add Credentials**
 **Pipeline:**
 - Definition: Pipeline script from SCM
 - SCM: Git
-- Repository URL: `https://github.com/Pranavkapratwar10/studybot.git`
+- Repository URL: `https://github.com/Pranavkapratwar10/thinkly.git`
 - Branch: `*/main`
 - Script Path: `Jenkinsfile`
 
@@ -253,13 +253,13 @@ sudo usermod -aG docker ubuntu
 **4. Run Container**
 ```bash
 docker run -d \
-  --name studybot \
+  --name thinkly \
   -p 8501:8501 \
   -e GROQ_API_KEY="your_key" \
   -e ADMIN_PASSWORD="admin123" \
-  -v /home/ubuntu/studybot-data:/app/data \
+  -v /home/ubuntu/thinkly-data:/app/data \
   --restart unless-stopped \
-  pranavkapratwar10/studybot:latest
+  pranavkapratwar10/thinkly:latest
 ```
 
 **5. Access**
@@ -270,16 +270,16 @@ docker run -d \
 **1. Build and Push**
 ```bash
 # Tag for GCR
-docker tag studybot:latest gcr.io/your-project/studybot:latest
+docker tag thinkly:latest gcr.io/your-project/thinkly:latest
 
 # Push to GCR
-docker push gcr.io/your-project/studybot:latest
+docker push gcr.io/your-project/thinkly:latest
 ```
 
 **2. Deploy**
 ```bash
-gcloud run deploy studybot \
-  --image gcr.io/your-project/studybot:latest \
+gcloud run deploy thinkly \
+  --image gcr.io/your-project/thinkly:latest \
   --platform managed \
   --region us-central1 \
   --allow-unauthenticated \
@@ -301,12 +301,12 @@ ssh root@your-droplet-ip
 **3. Deploy**
 ```bash
 docker run -d \
-  --name studybot \
+  --name thinkly \
   -p 8501:8501 \
   -e GROQ_API_KEY="your_key" \
-  -v /root/studybot-data:/app/data \
+  -v /root/thinkly-data:/app/data \
   --restart unless-stopped \
-  pranavkapratwar10/studybot:latest
+  pranavkapratwar10/thinkly:latest
 ```
 
 **4. Setup Domain (Optional)**
@@ -320,7 +320,7 @@ docker run -d \
 
 **2. New Project**
 - Deploy from GitHub repo
-- Select: `Pranavkapratwar10/studybot`
+- Select: `Pranavkapratwar10/thinkly`
 
 **3. Add Environment Variables**
 ```
@@ -375,19 +375,19 @@ git push origin main
 docker ps
 
 # Container logs
-docker logs studybot -f
+docker logs thinkly -f
 
 # Container resource usage
-docker stats studybot
+docker stats thinkly
 
 # Access container shell
-docker exec -it studybot /bin/bash
+docker exec -it thinkly /bin/bash
 ```
 
 ### **Update Application**
 ```bash
 # Pull latest image
-docker pull pranavkapratwar10/studybot:latest
+docker pull pranavkapratwar10/thinkly:latest
 
 # Restart container
 docker-compose down
@@ -397,7 +397,7 @@ docker-compose up -d
 ### **Backup Data**
 ```bash
 # Backup database and uploads
-tar -czf studybot-backup-$(date +%Y%m%d).tar.gz data/
+tar -czf thinkly-backup-$(date +%Y%m%d).tar.gz data/
 ```
 
 ---
@@ -407,7 +407,7 @@ tar -czf studybot-backup-$(date +%Y%m%d).tar.gz data/
 ### **Container Won't Start**
 ```bash
 # Check logs
-docker logs studybot
+docker logs thinkly
 
 # Common issues:
 # - Missing environment variables
@@ -421,7 +421,7 @@ docker logs studybot
 docker system prune -a
 
 # Rebuild without cache
-docker build --no-cache -t studybot:latest .
+docker build --no-cache -t thinkly:latest .
 ```
 
 ### **App Not Accessible**
@@ -430,7 +430,7 @@ docker build --no-cache -t studybot:latest .
 docker ps
 
 # Check port mapping
-docker port studybot
+docker port thinkly
 
 # Check firewall
 sudo ufw status

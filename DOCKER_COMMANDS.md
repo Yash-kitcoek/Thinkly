@@ -1,4 +1,4 @@
-# 🐳 Docker Commands Quick Reference for StudyBot
+﻿# 🐳 Docker Commands Quick Reference for Thinkly
 
 ## 📦 Build & Run
 
@@ -8,32 +8,32 @@
 cd d:\pranav__all_projects\rag_chatbot
 
 # Build image
-docker build -t studybot:latest .
+docker build -t thinkly:latest .
 
 # Build with custom tag
-docker build -t studybot:v1.0 .
+docker build -t thinkly:v1.0 .
 ```
 
 ### **Run Container**
 ```bash
 # Basic run
-docker run -d --name studybot -p 8501:8501 studybot:latest
+docker run -d --name thinkly -p 8501:8501 thinkly:latest
 
 # With environment variables
 docker run -d \
-  --name studybot \
+  --name thinkly \
   -p 8501:8501 \
   -e GROQ_API_KEY="gsk_your_key_here" \
   -e ADMIN_PASSWORD="admin123" \
-  studybot:latest
+  thinkly:latest
 
 # With volume mount (persist data)
 docker run -d \
-  --name studybot \
+  --name thinkly \
   -p 8501:8501 \
   -e GROQ_API_KEY="gsk_your_key_here" \
   -v ${PWD}/data:/app/data \
-  studybot:latest
+  thinkly:latest
 ```
 
 ### **Using Docker Compose**
@@ -67,37 +67,37 @@ docker ps
 docker ps -a
 
 # Show container details
-docker inspect studybot
+docker inspect thinkly
 ```
 
 ### **View Logs**
 ```bash
 # View logs
-docker logs studybot
+docker logs thinkly
 
 # Follow logs (real-time)
-docker logs -f studybot
+docker logs -f thinkly
 
 # Last 100 lines
-docker logs --tail 100 studybot
+docker logs --tail 100 thinkly
 ```
 
 ### **Access Container Shell**
 ```bash
 # Access bash shell
-docker exec -it studybot /bin/bash
+docker exec -it thinkly /bin/bash
 
 # Run single command
-docker exec studybot ls -la /app
+docker exec thinkly ls -la /app
 
 # Check Python version
-docker exec studybot python --version
+docker exec thinkly python --version
 ```
 
 ### **Resource Usage**
 ```bash
 # View CPU/Memory usage
-docker stats studybot
+docker stats thinkly
 
 # All containers
 docker stats
@@ -110,10 +110,10 @@ docker stats
 ### **Stop Container**
 ```bash
 # Stop gracefully
-docker stop studybot
+docker stop thinkly
 
 # Force stop
-docker stop -t 0 studybot
+docker stop -t 0 thinkly
 
 # Stop all running containers
 docker stop $(docker ps -q)
@@ -122,10 +122,10 @@ docker stop $(docker ps -q)
 ### **Remove Container**
 ```bash
 # Remove stopped container
-docker rm studybot
+docker rm thinkly
 
 # Force remove (even if running)
-docker rm -f studybot
+docker rm -f thinkly
 
 # Remove all stopped containers
 docker container prune
@@ -134,7 +134,7 @@ docker container prune
 ### **Remove Images**
 ```bash
 # Remove specific image
-docker rmi studybot:latest
+docker rmi thinkly:latest
 
 # Remove all unused images
 docker image prune -a
@@ -150,28 +150,28 @@ docker system prune -a
 ### **Update to New Version**
 ```bash
 # Stop old container
-docker stop studybot
-docker rm studybot
+docker stop thinkly
+docker rm thinkly
 
 # Pull new image (if from registry)
-docker pull pranavkapratwar10/studybot:latest
+docker pull pranavkapratwar10/thinkly:latest
 
 # Run new container
 docker run -d \
-  --name studybot \
+  --name thinkly \
   -p 8501:8501 \
   -e GROQ_API_KEY="your_key" \
   -v ${PWD}/data:/app/data \
-  pranavkapratwar10/studybot:latest
+  pranavkapratwar10/thinkly:latest
 ```
 
 ### **Restart Container**
 ```bash
 # Restart
-docker restart studybot
+docker restart thinkly
 
 # Restart with different restart policy
-docker update --restart unless-stopped studybot
+docker update --restart unless-stopped thinkly
 ```
 
 ---
@@ -187,21 +187,21 @@ docker login
 ### **Tag Image**
 ```bash
 # Tag with your Docker Hub username
-docker tag studybot:latest pranavkapratwar10/studybot:latest
-docker tag studybot:latest pranavkapratwar10/studybot:v1.0
+docker tag thinkly:latest pranavkapratwar10/thinkly:latest
+docker tag thinkly:latest pranavkapratwar10/thinkly:v1.0
 ```
 
 ### **Push Image**
 ```bash
 # Push to Docker Hub
-docker push pranavkapratwar10/studybot:latest
-docker push pranavkapratwar10/studybot:v1.0
+docker push pranavkapratwar10/thinkly:latest
+docker push pranavkapratwar10/thinkly:v1.0
 ```
 
 ### **Pull Image**
 ```bash
 # Pull from Docker Hub
-docker pull pranavkapratwar10/studybot:latest
+docker pull pranavkapratwar10/thinkly:latest
 ```
 
 ---
@@ -211,19 +211,19 @@ docker pull pranavkapratwar10/studybot:latest
 ### **Backup Data**
 ```bash
 # Backup volume data
-docker cp studybot:/app/data ./backup/
+docker cp thinkly:/app/data ./backup/
 
 # Create tar archive
-tar -czf studybot-backup-$(date +%Y%m%d).tar.gz data/
+tar -czf thinkly-backup-$(date +%Y%m%d).tar.gz data/
 ```
 
 ### **Restore Data**
 ```bash
 # Restore from backup
-docker cp ./backup/data studybot:/app/
+docker cp ./backup/data thinkly:/app/
 
 # Restart container
-docker restart studybot
+docker restart thinkly
 ```
 
 ### **Volume Management**
@@ -232,10 +232,10 @@ docker restart studybot
 docker volume ls
 
 # Create volume
-docker volume create studybot-data
+docker volume create thinkly-data
 
 # Inspect volume
-docker volume inspect studybot-data
+docker volume inspect thinkly-data
 
 # Remove unused volumes
 docker volume prune
@@ -248,7 +248,7 @@ docker volume prune
 ### **Check Port Mapping**
 ```bash
 # Show port mappings
-docker port studybot
+docker port thinkly
 
 # Check if port is in use
 netstat -ano | findstr :8501
@@ -260,13 +260,13 @@ netstat -ano | findstr :8501
 docker network ls
 
 # Create network
-docker network create studybot-network
+docker network create thinkly-network
 
 # Connect container to network
-docker network connect studybot-network studybot
+docker network connect thinkly-network thinkly
 
 # Inspect network
-docker network inspect studybot-network
+docker network inspect thinkly-network
 ```
 
 ---
@@ -276,10 +276,10 @@ docker network inspect studybot-network
 ### **Test Build**
 ```bash
 # Build and test
-docker build -t studybot:test .
+docker build -t thinkly:test .
 
 # Run tests in container
-docker run --rm studybot:test python -m pytest
+docker run --rm thinkly:test python -m pytest
 
 # Health check
 curl http://localhost:8501/_stcore/health
@@ -288,10 +288,10 @@ curl http://localhost:8501/_stcore/health
 ### **Interactive Testing**
 ```bash
 # Run with shell access
-docker run -it --rm studybot:latest /bin/bash
+docker run -it --rm thinkly:latest /bin/bash
 
 # Test Python imports
-docker run --rm studybot:latest python -c "import streamlit; print(streamlit.__version__)"
+docker run --rm thinkly:latest python -c "import streamlit; print(streamlit.__version__)"
 ```
 
 ---
@@ -301,13 +301,13 @@ docker run --rm studybot:latest python -c "import streamlit; print(streamlit.__v
 ### **Container Won't Start**
 ```bash
 # Check logs for errors
-docker logs studybot
+docker logs thinkly
 
 # Check if port is already in use
 docker ps | grep 8501
 
 # Run in foreground to see errors
-docker run --rm -p 8501:8501 studybot:latest
+docker run --rm -p 8501:8501 thinkly:latest
 ```
 
 ### **Build Fails**
@@ -316,24 +316,24 @@ docker run --rm -p 8501:8501 studybot:latest
 docker builder prune
 
 # Build without cache
-docker build --no-cache -t studybot:latest .
+docker build --no-cache -t thinkly:latest .
 
 # Build with verbose output
-docker build --progress=plain -t studybot:latest .
+docker build --progress=plain -t thinkly:latest .
 ```
 
 ### **Container is Slow**
 ```bash
 # Check resource usage
-docker stats studybot
+docker stats thinkly
 
 # Limit resources
 docker run -d \
-  --name studybot \
+  --name thinkly \
   --memory="2g" \
   --cpus="1.5" \
   -p 8501:8501 \
-  studybot:latest
+  thinkly:latest
 ```
 
 ### **Can't Access Application**
@@ -342,10 +342,10 @@ docker run -d \
 docker ps
 
 # Check container IP
-docker inspect studybot | grep IPAddress
+docker inspect thinkly | grep IPAddress
 
 # Test from inside container
-docker exec studybot curl http://localhost:8501
+docker exec thinkly curl http://localhost:8501
 ```
 
 ---
@@ -355,32 +355,32 @@ docker exec studybot curl http://localhost:8501
 ### **Run with Restart Policy**
 ```bash
 docker run -d \
-  --name studybot \
+  --name thinkly \
   --restart unless-stopped \
   -p 8501:8501 \
-  studybot:latest
+  thinkly:latest
 ```
 
 ### **Run with Resource Limits**
 ```bash
 docker run -d \
-  --name studybot \
+  --name thinkly \
   --memory="2g" \
   --cpus="2" \
   --restart unless-stopped \
   -p 8501:8501 \
-  studybot:latest
+  thinkly:latest
 ```
 
 ### **Run with Health Check**
 ```bash
 docker run -d \
-  --name studybot \
+  --name thinkly \
   --health-cmd="curl -f http://localhost:8501/_stcore/health || exit 1" \
   --health-interval=30s \
   --health-retries=3 \
   -p 8501:8501 \
-  studybot:latest
+  thinkly:latest
 ```
 
 ---
@@ -389,37 +389,37 @@ docker run -d \
 
 ```bash
 # 1. Build image
-docker build -t studybot:latest .
+docker build -t thinkly:latest .
 
 # 2. Test locally
-docker run -d --name studybot-test -p 8501:8501 studybot:latest
+docker run -d --name thinkly-test -p 8501:8501 thinkly:latest
 
 # 3. Access and test
 # Open http://localhost:8501
 
 # 4. Stop test container
-docker stop studybot-test
-docker rm studybot-test
+docker stop thinkly-test
+docker rm thinkly-test
 
 # 5. Tag for Docker Hub
-docker tag studybot:latest pranavkapratwar10/studybot:latest
+docker tag thinkly:latest pranavkapratwar10/thinkly:latest
 
 # 6. Push to Docker Hub
-docker push pranavkapratwar10/studybot:latest
+docker push pranavkapratwar10/thinkly:latest
 
 # 7. Deploy to production server (SSH to server first)
-docker pull pranavkapratwar10/studybot:latest
+docker pull pranavkapratwar10/thinkly:latest
 docker run -d \
-  --name studybot \
+  --name thinkly \
   --restart unless-stopped \
   -p 8501:8501 \
   -e GROQ_API_KEY="your_key" \
-  -v /var/studybot/data:/app/data \
-  pranavkapratwar10/studybot:latest
+  -v /var/thinkly/data:/app/data \
+  pranavkapratwar10/thinkly:latest
 
 # 8. Check health
 curl http://localhost:8501/_stcore/health
-docker logs -f studybot
+docker logs -f thinkly
 ```
 
 ---
@@ -428,15 +428,15 @@ docker logs -f studybot
 
 | Task | Command |
 |------|---------|
-| Build | `docker build -t studybot .` |
-| Run | `docker run -d -p 8501:8501 studybot` |
-| Stop | `docker stop studybot` |
-| Start | `docker start studybot` |
-| Restart | `docker restart studybot` |
-| Logs | `docker logs -f studybot` |
-| Shell | `docker exec -it studybot /bin/bash` |
-| Remove | `docker rm -f studybot` |
-| Stats | `docker stats studybot` |
+| Build | `docker build -t thinkly .` |
+| Run | `docker run -d -p 8501:8501 thinkly` |
+| Stop | `docker stop thinkly` |
+| Start | `docker start thinkly` |
+| Restart | `docker restart thinkly` |
+| Logs | `docker logs -f thinkly` |
+| Shell | `docker exec -it thinkly /bin/bash` |
+| Remove | `docker rm -f thinkly` |
+| Stats | `docker stats thinkly` |
 | Compose Up | `docker-compose up -d` |
 | Compose Down | `docker-compose down` |
 

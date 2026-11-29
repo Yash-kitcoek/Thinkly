@@ -1,4 +1,4 @@
-# Dockerfile for StudyBot Streamlit Application
+﻿# Dockerfile for Thinkly Streamlit Application
 
 # Use official Python runtime as base image
 FROM python:3.11-slim

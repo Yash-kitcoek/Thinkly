@@ -1,4 +1,4 @@
-# StudyBot - AI-Powered Study Assistant
+﻿# Thinkly - AI-Powered Study Assistant
 
 > An intelligent study assistant powered by Retrieval-Augmented Generation (RAG) that helps students prepare for exams through interactive Q&A, MCQ generation, and multiple exam preparation modes.
 
@@ -10,7 +10,7 @@
 
 **If you're getting API errors**, the Groq API key needs to be updated. Follow the quick fix:
 
-1. **live link ** : https://studybot-ydptj5rbztmkqhork65ecm.streamlit.app
+1. **live link ** : https://thinkly-ydptj5rbztmkqhork65ecm.streamlit.app
 2.  **Get FREE API key**: Visit [console.groq.com](https://console.groq.com)
 3.  **Run setup**: `python setup_api_key.py` (interactive helper)
 4. **Or update manually**: Edit `.streamlit/secrets.toml`
@@ -330,7 +330,7 @@ rag_chatbot/
    ```bash
    git init
    git add .
-   git commit -m "Initial commit: StudyBot"
+   git commit -m "Initial commit: Thinkly"
    git branch -M main
    git remote add origin <your-github-repo-url>
    git push -u origin main
@@ -366,8 +366,8 @@ rag_chatbot/
 
 **Option 2: Separate Deployment**
 - Deploy admin panel as separate app
-- Main App: `https://studybot.streamlit.app`
-- Admin Panel: `https://studybot-admin.streamlit.app`
+- Main App: `https://thinkly.streamlit.app`
+- Admin Panel: `https://thinkly-admin.streamlit.app`
 
 **Option 3: Multi-Page App**
 - Create `pages/🔐_Admin_Panel.py`

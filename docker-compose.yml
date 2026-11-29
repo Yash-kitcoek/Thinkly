@@ -1,13 +1,13 @@
-# Docker Compose configuration for StudyBot
+﻿# Docker Compose configuration for Thinkly
 
 version: '3.8'
 
 services:
-  studybot:
+  thinkly:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: studybot-app
+    container_name: thinkly-app
     ports:
       - "8501:8501"
     environment:
@@ -26,11 +26,11 @@ services:
       retries: 3
       start_period: 40s
     networks:
-      - studybot-network
+      - thinkly-network
 
 networks:
-  studybot-network:
+  thinkly-network:
     driver: bridge
 
 volumes:
-  studybot-data:
+  thinkly-data:

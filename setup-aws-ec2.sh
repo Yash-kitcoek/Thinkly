@@ -1,9 +1,9 @@
-#!/bin/bash
-# AWS EC2 Setup Script for StudyBot
+﻿#!/bin/bash
+# AWS EC2 Setup Script for Thinkly
 # Run this on your EC2 instance after SSH
 
 echo "=========================================="
-echo "  StudyBot AWS EC2 Setup Script"
+echo "  Thinkly AWS EC2 Setup Script"
 echo "=========================================="
 
 # Update system
@@ -15,10 +15,10 @@ echo "🐍 Installing Python 3.11..."
 sudo apt install -y python3.11 python3-pip python3.11-venv git build-essential
 
 # Clone repository
-echo "📥 Cloning StudyBot repository..."
+echo "📥 Cloning Thinkly repository..."
 cd ~
-git clone https://github.com/Pranavkapratwar10/studybot.git
-cd studybot
+git clone https://github.com/Pranavkapratwar10/thinkly.git
+cd thinkly
 
 # Create virtual environment
 echo "🔧 Creating virtual environment..."
@@ -48,17 +48,17 @@ echo "✅ Secrets configured!"
 
 # Create systemd service
 echo "⚙️  Creating systemd service..."
-sudo tee /etc/systemd/system/studybot.service > /dev/null << EOF
+sudo tee /etc/systemd/system/thinkly.service > /dev/null << EOF
 [Unit]
-Description=StudyBot Streamlit Application
+Description=Thinkly Streamlit Application
 After=network.target
 
 [Service]
 Type=simple
 User=$USER
-WorkingDirectory=$HOME/studybot
-Environment="PATH=$HOME/studybot/venv/bin"
-ExecStart=$HOME/studybot/venv/bin/streamlit run app.py --server.port=8501 --server.address=0.0.0.0
+WorkingDirectory=$HOME/thinkly
+Environment="PATH=$HOME/thinkly/venv/bin"
+ExecStart=$HOME/thinkly/venv/bin/streamlit run app.py --server.port=8501 --server.address=0.0.0.0
 Restart=always
 
 [Install]
@@ -66,35 +66,35 @@ WantedBy=multi-user.target
 EOF
 
 # Enable and start service
-echo "🚀 Starting StudyBot service..."
+echo "🚀 Starting Thinkly service..."
 sudo systemctl daemon-reload
-sudo systemctl enable studybot
-sudo systemctl start studybot
+sudo systemctl enable thinkly
+sudo systemctl start thinkly
 
 # Check status
 sleep 3
-sudo systemctl status studybot --no-pager
+sudo systemctl status thinkly --no-pager
 
 echo ""
 echo "=========================================="
 echo "  ✅ Setup Complete!"
 echo "=========================================="
 echo ""
-echo "Your StudyBot is now running!"
+echo "Your Thinkly is now running!"
 echo ""
 echo "📍 Access your app at:"
 echo "   http://$(curl -s ifconfig.me):8501"
 echo ""
 echo "📊 Check status:"
-echo "   sudo systemctl status studybot"
+echo "   sudo systemctl status thinkly"
 echo ""
 echo "📜 View logs:"
-echo "   sudo journalctl -u studybot -f"
+echo "   sudo journalctl -u thinkly -f"
 echo ""
 echo "🔄 Restart service:"
-echo "   sudo systemctl restart studybot"
+echo "   sudo systemctl restart thinkly"
 echo ""
 echo "🛑 Stop service:"
-echo "   sudo systemctl stop studybot"
+echo "   sudo systemctl stop thinkly"
 echo ""
 echo "=========================================="

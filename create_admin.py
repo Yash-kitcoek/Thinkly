@@ -1,4 +1,4 @@
-"""
+﻿"""
 Create admin user directly in database
 """
 import sys
@@ -29,7 +29,7 @@ def create_admin_user():
     # Create admin user
     success, message = auth.register_user(
         username="admin",
-        email="admin@studybot.local",
+        email="admin@thinkly.local",
         password="admin123"
     )
     
@@ -37,7 +37,7 @@ def create_admin_user():
         print("✅ Admin user created successfully!")
         print(f"   Username: admin")
         print(f"   Password: admin123")
-        print(f"   Email: admin@studybot.local")
+        print(f"   Email: admin@thinkly.local")
         print("\nYou can now login at: http://localhost:8501")
     else:
         print(f"❌ Failed to create admin user: {message}")

@@ -1,4 +1,4 @@
-"""
+﻿"""
 Configuration settings for the AI Study Assistant application
 """
 import os
@@ -32,7 +32,7 @@ TEMPERATURE = 0.7
 MAX_TOKENS = 2000
 
 # Application settings
-APP_TITLE = "📚 AI Study Assistant - StudyBot"
+APP_TITLE = "📚 AI Study Assistant - Thinkly"
 APP_ICON = "📚"
 SESSION_TIMEOUT_MINUTES = 60
 

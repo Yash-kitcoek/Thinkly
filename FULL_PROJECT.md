@@ -1,8 +1,8 @@
-# StudyBot - Complete Project Documentation
+﻿# Thinkly - Complete Project Documentation
 
 > **Full Technical Documentation** - AI-Powered Study Assistant with RAG Technology
 > 
-> This document contains the complete technical specification, architecture, code structure, and implementation details of the StudyBot project.
+> This document contains the complete technical specification, architecture, code structure, and implementation details of the Thinkly project.
 
 **Project Status**: ✅ Production Ready  
 **Version**: 1.0  
@@ -30,7 +30,7 @@
 ## 1. Project Overview
 
 ### 1.1 Project Name
-**StudyBot** - AI-Powered Study Assistant
+**Thinkly** - AI-Powered Study Assistant
 
 ### 1.2 Description
 An intelligent study assistant powered by Retrieval-Augmented Generation (RAG) that helps students prepare for exams through:
@@ -822,7 +822,7 @@ TEMPERATURE = 0.7
 MAX_TOKENS = 2000
 
 # Application Settings
-APP_TITLE = "AI Study Assistant - StudyBot"
+APP_TITLE = "AI Study Assistant - Thinkly"
 APP_ICON = "📚"
 SESSION_TIMEOUT_MINUTES = 60
 
@@ -1336,7 +1336,7 @@ pip install -r requirements.txt --force-reinstall
 
 ## 15. Conclusion
 
-StudyBot is a production-ready AI-powered study assistant that demonstrates:
+Thinkly is a production-ready AI-powered study assistant that demonstrates:
 
 ✅ **Full-Stack Development** - Frontend, backend, database, AI integration  
 ✅ **RAG Implementation** - Complete retrieval-augmented generation pipeline  

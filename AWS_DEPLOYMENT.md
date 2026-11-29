@@ -1,8 +1,8 @@
-# ☁️ AWS Deployment Guide for StudyBot
+﻿# ☁️ AWS Deployment Guide for Thinkly
 
 ## 🎯 AWS Deployment Options
 
-You can deploy StudyBot to AWS in several ways:
+You can deploy Thinkly to AWS in several ways:
 
 1. **AWS EC2** - Virtual machine (Most control)
 2. **AWS Elastic Beanstalk** - Platform as a Service (Easiest)
@@ -73,7 +73,7 @@ eb init
 
 # Answer prompts:
 # Select region: [Your preferred region]
-# Application name: studybot
+# Application name: thinkly
 # Platform: Python
 # Python version: 3.11
 # Setup SSH: yes (optional)
@@ -93,7 +93,7 @@ option_settings:
 
 ```bash
 # Create environment
-eb create studybot-env --instance-type t2.medium --envvars GROQ_API_KEY=your_key,ADMIN_PASSWORD=admin123
+eb create thinkly-env --instance-type t2.medium --envvars GROQ_API_KEY=your_key,ADMIN_PASSWORD=admin123
 
 # This will:
 # - Create environment
@@ -136,7 +136,7 @@ eb ssh
 **A. Go to AWS Console → EC2 → Launch Instance**
 
 **B. Configure:**
-- Name: `studybot-server`
+- Name: `thinkly-server`
 - AMI: **Ubuntu Server 22.04 LTS**
 - Instance type: **t2.medium** (or t2.micro for testing)
 - Key pair: Create new or use existing
@@ -159,14 +159,14 @@ eb ssh
 ssh -i "your-key.pem" ubuntu@your-ec2-public-ip
 
 # Example:
-ssh -i "studybot-key.pem" ubuntu@3.85.123.45
+ssh -i "thinkly-key.pem" ubuntu@3.85.123.45
 ```
 
 **If permission error on Windows:**
 ```powershell
 # Fix key permissions
-icacls "studybot-key.pem" /inheritance:r
-icacls "studybot-key.pem" /grant:r "$($env:USERNAME):(R)"
+icacls "thinkly-key.pem" /inheritance:r
+icacls "thinkly-key.pem" /grant:r "$($env:USERNAME):(R)"
 ```
 
 ### **Step 3: Install Dependencies on EC2**
@@ -189,10 +189,10 @@ python3.11 --version
 
 ```bash
 # Clone from GitHub
-git clone https://github.com/Pranavkapratwar10/studybot.git
+git clone https://github.com/Pranavkapratwar10/thinkly.git
 
 # Navigate to project
-cd studybot
+cd thinkly
 ```
 
 ### **Step 5: Set Up Python Virtual Environment**
@@ -237,34 +237,34 @@ streamlit run app.py
 sudo apt install -y tmux
 
 # Start tmux session
-tmux new -s studybot
+tmux new -s thinkly
 
 # Run app
 streamlit run app.py --server.port=8501 --server.address=0.0.0.0
 
 # Detach: Ctrl+B then D
-# Reattach: tmux attach -t studybot
+# Reattach: tmux attach -t thinkly
 ```
 
 **Better: Use systemd service (recommended):**
 
 ```bash
 # Create service file
-sudo nano /etc/systemd/system/studybot.service
+sudo nano /etc/systemd/system/thinkly.service
 ```
 
 **Add content:**
 ```ini
 [Unit]
-Description=StudyBot Streamlit Application
+Description=Thinkly Streamlit Application
 After=network.target
 
 [Service]
 Type=simple
 User=ubuntu
-WorkingDirectory=/home/ubuntu/studybot
-Environment="PATH=/home/ubuntu/studybot/venv/bin"
-ExecStart=/home/ubuntu/studybot/venv/bin/streamlit run app.py --server.port=8501 --server.address=0.0.0.0
+WorkingDirectory=/home/ubuntu/thinkly
+Environment="PATH=/home/ubuntu/thinkly/venv/bin"
+ExecStart=/home/ubuntu/thinkly/venv/bin/streamlit run app.py --server.port=8501 --server.address=0.0.0.0
 Restart=always
 
 [Install]
@@ -277,16 +277,16 @@ WantedBy=multi-user.target
 sudo systemctl daemon-reload
 
 # Enable on boot
-sudo systemctl enable studybot
+sudo systemctl enable thinkly
 
 # Start service
-sudo systemctl start studybot
+sudo systemctl start thinkly
 
 # Check status
-sudo systemctl status studybot
+sudo systemctl status thinkly
 
 # View logs
-sudo journalctl -u studybot -f
+sudo journalctl -u thinkly -f
 ```
 
 ### **Step 8: Access Your Application**
@@ -306,7 +306,7 @@ Open browser: `http://your-ec2-public-ip:8501`
 sudo apt install -y nginx
 
 # Create Nginx config
-sudo nano /etc/nginx/sites-available/studybot
+sudo nano /etc/nginx/sites-available/thinkly
 ```
 
 **Add content:**
@@ -332,7 +332,7 @@ server {
 **Enable site:**
 ```bash
 # Create symlink
-sudo ln -s /etc/nginx/sites-available/studybot /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/thinkly /etc/nginx/sites-enabled/
 
 # Test config
 sudo nginx -t
@@ -373,23 +373,23 @@ sudo certbot --nginx -d your-domain.com
 aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin YOUR_ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com
 
 # Create ECR repository
-aws ecr create-repository --repository-name studybot --region us-east-1
+aws ecr create-repository --repository-name thinkly --region us-east-1
 
 # Build image
-docker build -t studybot .
+docker build -t thinkly .
 
 # Tag for ECR
-docker tag studybot:latest YOUR_ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/studybot:latest
+docker tag thinkly:latest YOUR_ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/thinkly:latest
 
 # Push to ECR
-docker push YOUR_ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/studybot:latest
+docker push YOUR_ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/thinkly:latest
 ```
 
 ### **Step 2: Create ECS Cluster**
 
 **Via AWS Console:**
 1. Go to ECS → Clusters → Create Cluster
-2. Name: `studybot-cluster`
+2. Name: `thinkly-cluster`
 3. Infrastructure: AWS Fargate
 4. Create
 
@@ -398,15 +398,15 @@ docker push YOUR_ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/studybot:latest
 **Create `task-definition.json`:**
 ```json
 {
-  "family": "studybot-task",
+  "family": "thinkly-task",
   "networkMode": "awsvpc",
   "requiresCompatibilities": ["FARGATE"],
   "cpu": "512",
   "memory": "1024",
   "containerDefinitions": [
     {
-      "name": "studybot",
-      "image": "YOUR_ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/studybot:latest",
+      "name": "thinkly",
+      "image": "YOUR_ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/thinkly:latest",
       "portMappings": [
         {
           "containerPort": 8501,
@@ -422,7 +422,7 @@ docker push YOUR_ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/studybot:latest
       "logConfiguration": {
         "logDriver": "awslogs",
         "options": {
-          "awslogs-group": "/ecs/studybot",
+          "awslogs-group": "/ecs/thinkly",
           "awslogs-region": "us-east-1",
           "awslogs-stream-prefix": "ecs"
         }
@@ -440,8 +440,8 @@ aws ecs register-task-definition --cli-input-json file://task-definition.json
 ### **Step 4: Create Service**
 
 1. Go to Cluster → Create Service
-2. Task Definition: studybot-task
-3. Service name: studybot-service
+2. Task Definition: thinkly-task
+3. Service name: thinkly-service
 4. Desired tasks: 1
 5. Networking: Default VPC, public subnets
 6. Security group: Allow port 8501
@@ -480,7 +480,7 @@ run:
 1. Go to App Runner → Create Service
 2. Source: GitHub repository
 3. Connect to GitHub
-4. Select repository: studybot
+4. Select repository: thinkly
 5. Branch: main
 6. Build settings: Automatic
 7. Instance: 1 vCPU, 2GB RAM
@@ -511,7 +511,7 @@ run:
 3. Platform: Linux/Unix
 4. Blueprint: OS Only → Ubuntu 22.04
 5. Plan: $5/month (1GB RAM) or $10/month (2GB RAM)
-6. Name: studybot
+6. Name: thinkly
 7. Create
 
 ### **Step 2: Configure and Deploy**
@@ -562,12 +562,12 @@ run:
 ssh -i your-key.pem ubuntu@your-ec2-ip
 
 # 3. One-command setup script
-curl -o- https://raw.githubusercontent.com/Pranavkapratwar10/studybot/main/setup.sh | bash
+curl -o- https://raw.githubusercontent.com/Pranavkapratwar10/thinkly/main/setup.sh | bash
 
 # Or manual:
 sudo apt update && sudo apt install -y python3-pip git
-git clone https://github.com/Pranavkapratwar10/studybot.git
-cd studybot
+git clone https://github.com/Pranavkapratwar10/thinkly.git
+cd thinkly
 pip3 install -r requirements.txt
 mkdir -p .streamlit
 echo 'GROQ_API_KEY = "your_key"' > .streamlit/secrets.toml
@@ -600,7 +600,7 @@ sudo apt install -y amazon-cloudwatch-agent
 ### **Application Logs:**
 ```bash
 # View systemd logs
-sudo journalctl -u studybot -f
+sudo journalctl -u thinkly -f
 
 # Or check Streamlit logs
 tail -f ~/.streamlit/logs/streamlit.log
@@ -618,8 +618,8 @@ tail -f ~/.streamlit/logs/streamlit.log
 ### **Application won't start:**
 ```bash
 # Check logs
-sudo systemctl status studybot
-sudo journalctl -u studybot -n 100
+sudo systemctl status thinkly
+sudo journalctl -u thinkly -n 100
 
 # Test manually
 source venv/bin/activate

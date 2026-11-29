@@ -1,10 +1,10 @@
-// Jenkins Pipeline for StudyBot - GitHub to Streamlit Cloud
+﻿// Jenkins Pipeline for Thinkly - GitHub to Streamlit Cloud
 
 pipeline {
     agent any
     
     environment {
-        STREAMLIT_APP_URL = 'https://studybot-ydptj5rbztmkqhork65ecm.streamlit.app'
+        STREAMLIT_APP_URL = 'https://thinkly-ydptj5rbztmkqhork65ecm.streamlit.app'
     }
     
     stages {
@@ -57,7 +57,7 @@ pipeline {
     post {
         success {
             echo '✅ Pipeline completed successfully!'
-            echo '🎉 StudyBot deployed to: ' + env.STREAMLIT_APP_URL
+            echo '🎉 Thinkly deployed to: ' + env.STREAMLIT_APP_URL
             echo '� Check app status at: https://share.streamlit.io/'
         }
         failure {

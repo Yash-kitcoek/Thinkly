@@ -1,4 +1,4 @@
-"""
+﻿"""
 User authentication module with bcrypt password hashing
 """
 import bcrypt
@@ -60,7 +60,7 @@ class AuthManager:
             admin_user = {
                 'id': -1,  # Special ID for admin
                 'username': 'admin',
-                'email': 'admin@studybot.local',
+                'email': 'admin@thinkly.local',
                 'is_active': 1,
                 'is_admin': True,
                 'created_at': None,

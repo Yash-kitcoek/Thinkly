@@ -1,4 +1,4 @@
-"""
+﻿"""
 AI Study Assistant - Main Streamlit Application
 """
 import streamlit as st
@@ -24,7 +24,7 @@ initialize_directories()
 
 # Page configuration
 st.set_page_config(
-    page_title="📚 AI Study Assistant - StudyBot",
+    page_title="📚 AI Study Assistant - Thinkly",
     page_icon="📚",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -201,7 +201,7 @@ def show_login_page():
     # Header Card
     st.markdown("""
         <div class="auth-card">
-            <div class="auth-title">📚 StudyBot</div>
+            <div class="auth-title">📚 Thinkly</div>
             <div class="auth-subtitle">Your AI-Powered Study Companion</div>
         </div>
     """, unsafe_allow_html=True)
@@ -240,7 +240,7 @@ def show_login_page():
     
     with tab2:
         st.markdown("### Create Account")
-        st.markdown("Join StudyBot and start learning smarter!")
+        st.markdown("Join Thinkly and start learning smarter!")
         st.markdown("")
         
         with st.form("register_form"):
@@ -544,7 +544,7 @@ def show_chat_history_page():
 def show_sidebar():
     """Display sidebar navigation"""
     with st.sidebar:
-        st.title("📚 AI Study Assistant - StudyBot")
+        st.title("📚 AI Study Assistant - Thinkly")
         
         # Check if admin
         is_admin = st.session_state.get('user', {}).get('is_admin', False)
