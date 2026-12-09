@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import List
 from datetime import datetime
 import streamlit as st
+from config.settings import MAX_UPLOAD_SIZE_MB, ALLOWED_EXTENSIONS
 
 
 def format_file_size(size_bytes: int) -> str:
@@ -36,13 +37,13 @@ def validate_file_upload(uploaded_file) -> tuple[bool, str]:
     
     # Check file extension
     file_ext = Path(uploaded_file.name).suffix.lower()
-    allowed_extensions = ['.pdf', '.docx', '.txt']
+    allowed_extensions = ALLOWED_EXTENSIONS
     
     if file_ext not in allowed_extensions:
         return False, f"Unsupported file type. Allowed: {', '.join(allowed_extensions)}"
     
-    # Check file size (max 10MB)
-    max_size = 10 * 1024 * 1024  # 10MB in bytes
+    # Check file size
+    max_size = MAX_UPLOAD_SIZE_MB * 1024 * 1024
     if uploaded_file.size > max_size:
         return False, f"File too large. Maximum size: {format_file_size(max_size)}"
     

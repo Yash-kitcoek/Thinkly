@@ -1,6 +1,7 @@
-﻿"""
+"""
 AI Study Assistant - Main Streamlit Application
 """
+import os
 import streamlit as st
 from pathlib import Path
 import sys
@@ -8,6 +9,12 @@ import sys
 # Add project root to path
 project_root = Path(__file__).parent
 sys.path.insert(0, str(project_root))
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv(project_root / ".env")
+except ImportError:
+    pass
 
 from config.settings import APP_TITLE, APP_ICON, initialize_directories, UPLOAD_DIR
 from database.db_manager import DatabaseManager
@@ -371,6 +378,12 @@ def show_my_documents():
             with col3:
                 if st.button(f"🗑️ Delete", key=f"del_{doc['id']}"):
                     if db_manager.delete_document(doc['id'], user_id):
+                        try:
+                            file_on_disk = Path(doc['file_path'])
+                            if file_on_disk.exists():
+                                file_on_disk.unlink()
+                        except OSError:
+                            pass
                         st.success("Document deleted!")
                         st.rerun()
     
@@ -567,10 +580,11 @@ def show_sidebar():
         else:
             page = st.radio(
                 "Navigation",
-                ["chat", "mcq", "written", "documents", "history"],
+                ["chat", "mcq", "viva", "written", "documents", "history"],
                 format_func=lambda x: {
                     "chat": "💬 Chat",
                     "mcq": "📝 MCQ Generator",
+                    "viva": "🗣️ Viva Practice",
                     "written": "✍️ Written Practice",
                     "documents": "📚 My Documents",
                     "history": "📜 History"
@@ -627,6 +641,9 @@ def main():
         elif page == "mcq":
             from pages.mcq_page import show_mcq_page
             show_mcq_page(db_manager)
+        elif page == "viva":
+            from pages.viva_page import show_viva_page
+            show_viva_page(db_manager)
         elif page == "written":
             from pages.written_page import show_written_page
             show_written_page(db_manager)

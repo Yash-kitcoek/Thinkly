@@ -1,6 +1,4 @@
-﻿# Docker Compose configuration for Thinkly
-
-version: '3.8'
+# Docker Compose configuration for Thinkly
 
 services:
   thinkly:
@@ -9,18 +7,20 @@ services:
       dockerfile: Dockerfile
     container_name: thinkly-app
     ports:
-      - "8501:8501"
+      - "${PORT:-8501}:${PORT:-8501}"
+    env_file:
+      - .env
     environment:
       - GROQ_API_KEY=${GROQ_API_KEY}
+      - ADMIN_USERNAME=${ADMIN_USERNAME:-admin}
       - ADMIN_PASSWORD=${ADMIN_PASSWORD}
+      - PORT=${PORT:-8501}
     volumes:
-      # Persist data between container restarts
+      # Persist SQLite DB, uploads, and ChromaDB across container restarts
       - ./data:/app/data
-      # Mount secrets (for local development)
-      - ./.streamlit/secrets.toml:/app/.streamlit/secrets.toml:ro
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      test: ["CMD-SHELL", "curl -f http://localhost:${PORT:-8501}/_stcore/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -31,6 +31,3 @@ services:
 networks:
   thinkly-network:
     driver: bridge
-
-volumes:
-  thinkly-data:

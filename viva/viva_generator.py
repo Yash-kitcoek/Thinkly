@@ -62,7 +62,11 @@ Requirements:
 Generate ONLY the JSON array, no other text."""
 
         try:
-            response = self.groq_client.generate_response(prompt, temperature=0.7)
+            response = self.groq_client.generate_response(
+                system_prompt="You are an expert oral examiner generating viva-voce questions. Return only valid JSON.",
+                user_prompt=prompt,
+                temperature=0.7
+            )
             
             # Extract JSON from response
             questions = self._extract_json_from_response(response)
@@ -123,7 +127,11 @@ Be fair but constructive. Focus on helping the student improve.
 Generate ONLY the JSON object, no other text."""
 
         try:
-            response = self.groq_client.generate_response(prompt, temperature=0.3)
+            response = self.groq_client.generate_response(
+                system_prompt="You are an expert viva-voce examiner evaluating student responses. Return only valid JSON.",
+                user_prompt=prompt,
+                temperature=0.3
+            )
             
             # Extract JSON from response
             json_match = re.search(r'\{[^{}]*\}', response, re.DOTALL)

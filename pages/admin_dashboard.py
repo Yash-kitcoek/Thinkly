@@ -18,8 +18,6 @@ def show_admin_dashboard(db_manager: DatabaseManager):
     
     if not is_admin:
         st.error("⛔ Access Denied - Admin Only")
-        st.write("Debug - User object:", user)
-        st.write("Debug - Is Admin:", is_admin)
         return
     
     st.success("✅ Welcome Admin!")
@@ -93,26 +91,23 @@ def show_admin_dashboard(db_manager: DatabaseManager):
     with tab2:
         st.subheader("🔑 Groq API Key Management")
         
-        # Load current key
+        # Load current key from secrets.toml or environment
         secrets_path = Path(__file__).parent.parent / ".streamlit" / "secrets.toml"
+        current_key = os.getenv('GROQ_API_KEY', '')
         
         try:
             import toml
             if secrets_path.exists():
                 secrets = toml.load(secrets_path)
-                current_key = secrets.get('GROQ_API_KEY', '')
-                
-                if current_key:
-                    masked = current_key[:15] + "..." + current_key[-15:]
-                    st.info(f"**Current Key:** `{masked}`")
-                else:
-                    st.warning("No API key set")
-            else:
-                st.warning("Secrets file not found")
-                current_key = ''
+                current_key = secrets.get('GROQ_API_KEY', current_key)
         except Exception as e:
             st.error(f"Error reading secrets: {e}")
-            current_key = ''
+
+        if current_key:
+            masked = current_key[:10] + "..." + current_key[-6:] if len(current_key) > 20 else "***configured***"
+            st.info(f"**Current Key:** `{masked}`")
+        else:
+            st.warning("No API key set")
         
         st.divider()
         
@@ -139,10 +134,11 @@ def show_admin_dashboard(db_manager: DatabaseManager):
                     with st.spinner("Testing API key..."):
                         try:
                             from groq import Groq
+                            from config.settings import GROQ_MODEL
                             test_client = Groq(api_key=new_key)
                             
-                            response = test_client.chat.completions.create(
-                                model="openai/gpt-oss-120b",
+                            test_client.chat.completions.create(
+                                model=GROQ_MODEL,
                                 messages=[{"role": "user", "content": "test"}],
                                 max_tokens=3
                             )
@@ -150,6 +146,7 @@ def show_admin_dashboard(db_manager: DatabaseManager):
                             # Works! Save it
                             import toml
                             
+                            secrets_path.parent.mkdir(parents=True, exist_ok=True)
                             if secrets_path.exists():
                                 secrets = toml.load(secrets_path)
                             else:

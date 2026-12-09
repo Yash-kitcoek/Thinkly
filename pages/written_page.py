@@ -328,28 +328,28 @@ def display_written_results(db_manager: DatabaseManager):
     
     # Display score card
     if percentage >= 80:
-        color = "green"
+        color = "#28a745"
         emoji = "🌟"
         grade = "A"
         message = "Outstanding Performance!"
     elif percentage >= 70:
-        color = "blue"
+        color = "#1f77b4"
         emoji = "👏"
         grade = "B"
         message = "Very Good!"
     elif percentage >= 60:
-        color = "orange"
+        color = "#ff9800"
         emoji = "👍"
         grade = "C"
         message = "Good Effort!"
     else:
-        color = "red"
+        color = "#dc3545"
         emoji = "📚"
         grade = "D"
         message = "Keep Practicing!"
     
     st.markdown(f"""
-    <div style='background-color: #{color}20; padding: 30px; border-radius: 15px; text-align: center; border: 3px solid #{color}80;'>
+    <div style='background-color: {color}20; padding: 30px; border-radius: 15px; text-align: center; border: 3px solid {color}80;'>
         <h1 style='color: {color}; font-size: 48px;'>{emoji}</h1>
         <h2 style='color: {color};'>{message}</h2>
         <h1 style='font-size: 56px; margin: 20px 0;'>{total_score:.1f}/{max_score}</h1>
@@ -429,9 +429,10 @@ def show_written_history(db_manager: DatabaseManager):
     
     # Display history
     for test in history:
+        created_str = (test.get('created_at') or 'N/A')[:16]
         with st.expander(
             f"✍️ {test['filename']} - {test['difficulty'].title()} " +
-            f"({test['created_at'][:16]})"
+            f"({created_str})"
         ):
             col1, col2, col3 = st.columns(3)
             
@@ -467,7 +468,8 @@ def view_written_test_details(test_id: int, db_manager: DatabaseManager):
     st.subheader(f"Test Details: {test['filename']}")
     
     for q in questions:
-        with st.expander(f"Q{q['question_number']} - Score: {q['score']:.1f}/{q['marks']} marks"):
+        score_display = f"{q['score']:.1f}" if q['score'] is not None else "N/A"
+        with st.expander(f"Q{q['question_number']} - Score: {score_display}/{q['marks']} marks"):
             st.markdown(f"**Question ({q['marks']} marks):**")
             st.write(q['question_text'])
             

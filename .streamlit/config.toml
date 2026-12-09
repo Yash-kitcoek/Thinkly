@@ -5,4 +5,5 @@ showSidebarNavigation = false
 fastReruns = true
 
 [server]
-enableXsrfProtection = false
+enableXsrfProtection = true
+headless = true

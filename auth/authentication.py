@@ -1,6 +1,8 @@
-﻿"""
+"""
 User authentication module with bcrypt password hashing
 """
+import hmac
+import os
 import bcrypt
 import streamlit as st
 from typing import Optional, Tuple
@@ -49,17 +51,42 @@ class AuthManager:
         else:
             return False, "Username or email already exists"
     
+    def _get_admin_credentials(self) -> Tuple[str, str]:
+        """Get configured admin username and password from Streamlit secrets or environment."""
+        admin_user = None
+        admin_pass = None
+
+        try:
+            if hasattr(st, 'secrets'):
+                if 'ADMIN_USERNAME' in st.secrets:
+                    admin_user = str(st.secrets['ADMIN_USERNAME'])
+                if 'ADMIN_PASSWORD' in st.secrets:
+                    admin_pass = str(st.secrets['ADMIN_PASSWORD'])
+        except Exception:
+            pass
+
+        if not admin_user:
+            admin_user = os.getenv('ADMIN_USERNAME', 'admin')
+        if not admin_pass:
+            admin_pass = os.getenv('ADMIN_PASSWORD', '')
+
+        return admin_user, admin_pass
+
     def login_user(self, username: str, password: str) -> Tuple[bool, str, Optional[dict]]:
         """
         Login a user
         Returns: (success: bool, message: str, user: dict or None)
         """
-        # Check for admin bypass
-        if username == "admin" and password == "admin123":
-            # Create special admin user object
+        # Check configured admin credentials (never fall back to a hardcoded password)
+        admin_user_cfg, admin_pass_cfg = self._get_admin_credentials()
+        if (
+            admin_pass_cfg
+            and hmac.compare_digest(username, admin_user_cfg)
+            and hmac.compare_digest(password, admin_pass_cfg)
+        ):
             admin_user = {
                 'id': -1,  # Special ID for admin
-                'username': 'admin',
+                'username': admin_user_cfg,
                 'email': 'admin@thinkly.local',
                 'is_active': 1,
                 'is_admin': True,

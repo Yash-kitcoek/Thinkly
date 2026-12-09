@@ -303,20 +303,20 @@ def display_viva_results(db_manager: DatabaseManager):
     
     # Display score card
     if percentage >= 80:
-        color = "green"
+        color = "#28a745"
         emoji = "🌟"
         message = "Excellent Performance!"
     elif percentage >= 60:
-        color = "blue"
+        color = "#1f77b4"
         emoji = "👍"
         message = "Good Effort!"
     else:
-        color = "orange"
+        color = "#ff9800"
         emoji = "📚"
         message = "Keep Practicing!"
     
     st.markdown(f"""
-    <div style='background-color: #{color}20; padding: 20px; border-radius: 10px; text-align: center;'>
+    <div style='background-color: {color}20; padding: 20px; border-radius: 10px; text-align: center;'>
         <h1 style='color: {color};'>{emoji} {message}</h1>
         <h2>Score: {total_score}/{max_score}</h2>
         <h3>{percentage:.1f}%</h3>
@@ -390,9 +390,10 @@ def show_viva_history(db_manager: DatabaseManager):
     
     # Display history
     for test in history:
+        created_str = (test.get('created_at') or 'N/A')[:16]
         with st.expander(
             f"🗣️ {test['filename']} - {test['difficulty'].title()} " +
-            f"({test['created_at'][:16]})"
+            f"({created_str})"
         ):
             col1, col2, col3 = st.columns(3)
             

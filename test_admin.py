@@ -1,6 +1,8 @@
 """
 Quick test to verify admin functionality
 """
+import os
+from config.settings import ADMIN_USERNAME
 from database.db_manager import DatabaseManager
 from auth.authentication import AuthManager
 
@@ -8,13 +10,25 @@ from auth.authentication import AuthManager
 db = DatabaseManager()
 auth = AuthManager(db)
 
-# Test admin login
+admin_username = os.getenv("ADMIN_USERNAME", ADMIN_USERNAME or "admin")
+admin_password = os.getenv("ADMIN_PASSWORD", "")
+if not admin_password:
+    os.environ["ADMIN_PASSWORD"] = "test_admin_password"
+    admin_password = "test_admin_password"
+
+# Test admin login with configured credentials
 print("Testing admin login...")
-success, message, user = auth.login_user("admin", "admin123")
+success, message, user = auth.login_user(admin_username, admin_password)
+assert success, f"Admin login failed: {message}"
+assert user is not None and user.get("is_admin") is True
+
+# Verify wrong password is rejected
+bad_success, _, _ = auth.login_user(admin_username, "wrong_password")
+assert not bad_success, "Admin login should reject wrong password"
 
 print(f"Success: {success}")
 print(f"Message: {message}")
-print(f"User data:")
+print("User data:")
 for key, value in user.items():
     print(f"  {key}: {value}")
 
@@ -22,7 +36,7 @@ print("\nChecking is_admin flag:")
 print(f"  is_admin = {user.get('is_admin', False)}")
 
 # Test getting all users
-print("\n" + "="*50)
+print("\n" + "=" * 50)
 print("Testing database - getting all users...")
 conn = db.get_connection()
 cursor = conn.cursor()
@@ -35,8 +49,8 @@ cursor.execute("""
 users = cursor.fetchall()
 
 print(f"Found {len(users)} users:")
-for user in users:
-    user_dict = dict(user)
+for u in users:
+    user_dict = dict(u)
     print(f"  - {user_dict['username']} ({user_dict['email']}) - Active: {user_dict['is_active']}")
 
 conn.close()

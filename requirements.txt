@@ -11,3 +11,4 @@ plotly
 pypdfium2
 langchain-text-splitters
 toml
+python-dotenv

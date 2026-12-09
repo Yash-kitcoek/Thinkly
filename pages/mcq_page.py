@@ -195,7 +195,7 @@ def display_mcq_test():
         selected = st.radio(
             f"Select your answer for Q{idx}:",
             options=list(options.keys()),
-            format_func=lambda x: f"{x}. {options[x]}",
+            format_func=lambda x, opts=options: f"{x}. {opts[x]}",
             key=f"q_{idx}",
             label_visibility="collapsed"
         )
@@ -252,20 +252,20 @@ def display_results(db_manager: DatabaseManager):
     
     # Score card styling
     if percentage >= 80:
-        color = "green"
+        color = "#28a745"
         emoji = "🌟"
         message = "Excellent!"
     elif percentage >= 60:
-        color = "blue"
+        color = "#1f77b4"
         emoji = "👍"
         message = "Good job!"
     else:
-        color = "orange"
+        color = "#ff9800"
         emoji = "📚"
         message = "Keep practicing!"
     
     st.markdown(f"""
-    <div style='background-color: #{color}20; padding: 20px; border-radius: 10px; text-align: center;'>
+    <div style='background-color: {color}20; padding: 20px; border-radius: 10px; text-align: center;'>
         <h1 style='color: {color};'>{emoji} {message}</h1>
         <h2>Score: {correct_count}/{total_questions}</h2>
         <h3>{percentage:.1f}%</h3>
@@ -332,9 +332,10 @@ def show_mcq_history(db_manager: DatabaseManager):
     
     # Display history
     for test in history:
+        created_str = (test.get('created_at') or 'N/A')[:16]
         with st.expander(
             f"📝 {test['filename']} - {test['difficulty'].title()} " +
-            f"({test['created_at'][:16]})"
+            f"({created_str})"
         ):
             col1, col2, col3 = st.columns(3)
             
