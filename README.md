@@ -10,7 +10,7 @@
 
 **If you're getting API errors**, the Groq API key needs to be updated. Follow the quick fix:
 
-1. **live link ** : https://thinkly-ydptj5rbztmkqhork65ecm.streamlit.app
+1. **live link ** : https://thinkly-bq48yufpgvamuyy3fpwxzs.streamlit.app/
 2.  **Get FREE API key**: Visit [console.groq.com](https://console.groq.com)
 3.  **Run setup**: `python setup_api_key.py` (interactive helper)
 4. **Or update manually**: Edit `.streamlit/secrets.toml`
